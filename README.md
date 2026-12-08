@@ -27,20 +27,18 @@ The same files set up a desktop Mac and a server Mac. A server Mac runs with nob
 
 1. Open the App Store.
 2. Sign in with your Apple Account.
-3. Open this repository page in a browser. A repository is a folder of files with a history of changes.
-4. Click **Code**.
-5. Click **Download ZIP**. A ZIP is one compressed file that holds many files.
-6. Open the ZIP in your Downloads folder, if the browser did not open it.
-7. Open the Terminal app. The Terminal is an app where you type commands.
-8. Type this command and press Return:
+3. Open the Terminal app. The Terminal is an app where you type commands.
+4. Paste this command and press Return:
 
    ```zsh
-   zsh ~/Downloads/dotfiles-main/macos.sh
+   mkdir -p ~/dotfiles && curl -fsSL https://github.com/sekmo/dotfiles/archive/refs/heads/main.tar.gz | tar -xz --strip-components 1 -C ~/dotfiles && zsh ~/dotfiles/macos.sh
    ```
 
-9. Type your password when the script asks for it.
-10. Wait for the script to finish. This can take a long time.
-11. Press `y` to log out. Some settings start to work only after you log in again.
+   The command downloads the newest files into the `dotfiles` folder in your home folder. Then it runs the script.
+
+5. Type your password when the script asks for it.
+6. Wait for the script to finish. This can take a long time.
+7. Press `y` to log out. Some settings start to work only after you log in again.
 
 ## After the script
 
