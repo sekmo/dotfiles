@@ -1,0 +1,110 @@
+#!/bin/zsh
+set -e
+
+sudo -v
+
+# --- Homebrew ---
+if [[ ! -x /opt/homebrew/bin/brew ]]; then
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+grep -qs 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+
+# --- mise, Ruby, Node ---
+brew install mise libyaml  # Ruby needs libyaml
+grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+mise use --global ruby@latest node@latest
+
+# --- Backup ---
+backup=~/macos-defaults-backup/$(date +%Y%m%d-%H%M%S)
+mkdir -p $backup
+for domain in NSGlobalDomain com.apple.AppleMultitouchTrackpad \
+  com.apple.driver.AppleBluetoothMultitouch.trackpad com.apple.TextInputMenu \
+  com.apple.finder com.apple.dock com.apple.screencapture; do
+  defaults export $domain $backup/$domain.plist
+done
+defaults -currentHost export NSGlobalDomain $backup/currentHost-NSGlobalDomain.plist
+sudo systemsetup -gettimezone > $backup/timezone.txt
+
+# --- Menu bar ---
+# Hide the input menu icon
+defaults write com.apple.TextInputMenu visible -bool false
+
+# --- Trackpad ---
+# Tap to click on the built-in trackpad
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+# Tap to click on a Bluetooth Magic Trackpad
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+# Tap to click as the system-wide behavior for this Mac
+defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+# Turn off "Look up & data detectors" on one-finger force click
+defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
+# Turn off three-finger tap look up on the built-in trackpad
+defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerTapGesture -int 0
+# Turn off three-finger tap look up on a Bluetooth Magic Trackpad
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerTapGesture -int 0
+# Drag with three fingers, moving the three-finger swipes to four fingers
+for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+  defaults write $domain TrackpadThreeFingerDrag -bool true
+  defaults write $domain TrackpadThreeFingerHorizSwipeGesture -int 0
+  defaults write $domain TrackpadThreeFingerVertSwipeGesture -int 0
+  defaults write $domain TrackpadFourFingerHorizSwipeGesture -int 2
+  defaults write $domain TrackpadFourFingerVertSwipeGesture -int 2
+done
+
+# --- Keyboard ---
+defaults write NSGlobalDomain InitialKeyRepeat -int 14
+defaults write NSGlobalDomain KeyRepeat -int 1
+# Tab moves focus between all controls
+defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
+
+# --- Finder and appearance ---
+defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+defaults write NSGlobalDomain AppleShowScrollBars -string "WhenScrolling"
+# Hide desktop icons
+defaults write com.apple.finder CreateDesktop -bool false
+chflags nohidden ~/Library
+# Show the Finder status bar
+defaults write com.apple.finder ShowStatusBar -bool true
+# Hide tags in the Finder sidebar
+defaults write com.apple.finder ShowRecentTags -bool false
+
+# --- Screenshots ---
+defaults write com.apple.screencapture type jpg
+defaults write com.apple.screencapture disable-shadow -bool true
+
+# --- Dock ---
+defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock autohide-delay -float 0
+defaults write com.apple.dock autohide-time-modifier -float 0
+# Hot corners: 2 = Mission Control, 3 = Application Windows
+defaults write com.apple.dock wvous-bl-corner -int 2
+defaults write com.apple.dock wvous-bl-modifier -int 0
+defaults write com.apple.dock wvous-br-corner -int 3
+defaults write com.apple.dock wvous-br-modifier -int 0
+
+# --- Time zone ---
+sudo systemsetup -settimezone Europe/Rome
+
+# --- Apply ---
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+killall Finder Dock SystemUIServer TextInputMenuAgent 2>/dev/null || true
+
+# --- Brewfile ---
+# Needs an App Store sign-in
+brewfile=${0:A:h}/Brewfile  # same folder as this script
+if [[ ! -f $brewfile ]]; then
+  echo "Missing $brewfile: copy it next to this script, then re-run."
+  exit 1
+fi
+brew bundle --file $brewfile
+
+# --- Xcode ---
+sudo xcode-select -s /Applications/Xcode.app
+sudo xcodebuild -license accept
+sudo xcodebuild -runFirstLaunch
+
+echo "Done. Backup in $backup"
+if read -q "?Log out now to apply everything? (y/n) "; then
+  osascript -e 'tell application "System Events" to log out'
+fi
