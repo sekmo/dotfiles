@@ -8,6 +8,8 @@ These files set up a new Mac with an Apple chip.
 ## What the script does
 
 1. It installs Homebrew.
+   - It also installs Oh My Zsh and two plugins. Oh My Zsh adds features to the Terminal.
+   - It loads shortcuts from `shell.zsh`. Put passwords and private settings in `~/.zshrc.local`. Never put them in this repository.
 2. It installs mise, Ruby and Node. mise is a tool that manages versions of programming languages. The script names the exact versions. To upgrade, change them in `macos.sh`.
 3. It saves a copy of your current settings in `~/macos-defaults-backup`. The `~` sign means your home folder.
 4. It changes macOS settings, for example the trackpad, keyboard, Finder and Dock.

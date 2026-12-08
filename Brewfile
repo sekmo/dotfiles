@@ -40,6 +40,8 @@ brew 'ripgrep'
 brew 'fzf' # General-purpose fuzzyfinder. Used in command-line and Vim.
 brew 'glow' # Beautiful CLI markdown renderer: .md files look good on the command line!
 brew 'aichat'
+brew 'pngquant' # used by compressimg
+brew 'zopfli' # used by compressimg
 
 
 # iOS development, also used by unattended builds on the server

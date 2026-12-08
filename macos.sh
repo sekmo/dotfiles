@@ -13,6 +13,24 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 grep -qs 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
 
+# --- Oh My Zsh ---
+clone_once() {
+  [[ -d $2 ]] || git clone -q --depth 1 https://github.com/$1 $2
+}
+clone_once ohmyzsh/ohmyzsh ~/.oh-my-zsh
+clone_once zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
+clone_once zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
+
+# A .zshrc that already loads Oh My Zsh by itself is left alone.
+if ! grep -qs 'oh-my-zsh.sh' ~/.zshrc; then
+  if [[ ${0:t} == macos.sh && -f ${0:A:h}/shell.zsh ]]; then
+    cp ${0:A:h}/shell.zsh ~/.shell.zsh
+  else
+    curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/shell.zsh -o ~/.shell.zsh
+  fi
+  grep -qs '.shell.zsh' ~/.zshrc || printf '%s\n' 'source ~/.shell.zsh' '[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local' >> ~/.zshrc
+fi
+
 # --- mise, Ruby, Node ---
 brew install mise libyaml  # Ruby needs libyaml
 grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
