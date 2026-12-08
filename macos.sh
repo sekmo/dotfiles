@@ -31,7 +31,7 @@ backup=~/macos-defaults-backup/$(date +%Y%m%d-%H%M%S)
 mkdir -p $backup
 for domain in NSGlobalDomain com.apple.AppleMultitouchTrackpad \
   com.apple.driver.AppleBluetoothMultitouch.trackpad com.apple.TextInputMenu \
-  com.apple.finder com.apple.dock com.apple.screencapture; do
+  com.apple.finder com.apple.dock com.apple.screencapture com.googlecode.iterm2; do
   defaults export $domain $backup/$domain.plist
 done
 defaults -currentHost export NSGlobalDomain $backup/currentHost-NSGlobalDomain.plist
@@ -119,18 +119,30 @@ failed_apps=false
 brew bundle --file $brewfile || failed_apps=true
 
 # --- Xcode ---
-sudo xcode-select -s /Applications/Xcode.app
-sudo xcodebuild -license accept
-sudo xcodebuild -runFirstLaunch
-xcodebuild -downloadPlatform iOS  # the simulator
+xcode_missing=false
+if [[ -d /Applications/Xcode.app ]]; then
+  sudo xcode-select -s /Applications/Xcode.app
+  sudo xcodebuild -license accept
+  sudo xcodebuild -runFirstLaunch
+  xcodebuild -downloadPlatform iOS  # the simulator
+else
+  xcode_missing=true
+fi
 
-# --- Apple signing ---
-# The certificate that vouches for your development certificate. Without it, macOS reports
-# "0 valid identities". Adding it again does no harm.
-wwdr=$(mktemp).cer
-curl -fsSL https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer -o $wwdr
-security import $wwdr -k ~/Library/Keychains/login.keychain-db 2>/dev/null || true
-rm $wwdr
+# --- iTerm (Desktop) ---
+# A running iTerm would overwrite the imported settings when it quits.
+iterm_skipped=false
+if pgrep -xq iTerm2; then
+  iterm_skipped=true
+else
+  if [[ ${0:t} == macos.sh && -f ${0:A:h}/iterm2.plist ]]; then
+    iterm_settings=${0:A:h}/iterm2.plist
+  else
+    iterm_settings=$(mktemp)
+    curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/iterm2.plist -o $iterm_settings
+  fi
+  defaults import com.googlecode.iterm2 $iterm_settings
+fi
 
 # --- Claude Code ---
 if [[ ! -x ~/.local/bin/claude ]]; then
@@ -141,6 +153,12 @@ grep -qs '.local/bin' ~/.zprofile || echo 'export PATH="$HOME/.local/bin:$PATH"'
 echo "Done. Backup in $backup"
 if $failed_apps; then
   echo "Some apps were not installed: look for 'has failed' above."
+fi
+if $xcode_missing; then
+  echo "Xcode is not installed, so its setup was skipped. Install it and run the script again."
+fi
+if $iterm_skipped; then
+  echo "iTerm is open, so its settings were not imported. Quit it and run the script again from Terminal."
 fi
 echo "Some steps need you: see 'After the script' in README.md"
 if read -q "?Log out now to apply everything? (y/n) "; then

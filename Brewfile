@@ -95,3 +95,4 @@ mas 'Xcode', id: 497799835
 # fonts
 cask 'font-sf-pro'
 cask 'font-sf-mono'
+cask 'font-jetbrains-mono' # used by iTerm

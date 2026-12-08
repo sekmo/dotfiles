@@ -14,6 +14,7 @@ These files set up a new Mac with an Apple chip.
 5. It installs the apps in the `Brewfile`, including Xcode. Xcode is Apple's app for building software.
 6. It installs the iOS simulator and Claude Code.
 7. It stops the Mac from sleeping while the charger is connected.
+8. It loads the settings for iTerm from `iterm2.plist`. iTerm is a terminal app. This step replaces your current iTerm settings.
 
 The same files set up a desktop Mac and a server Mac. A server Mac runs with nobody in front of it. Comments in the files show the lines for only one kind.
 
@@ -29,7 +30,7 @@ For the reasons behind the server settings, read [docs/server.md](docs/server.md
 
 1. Open the App Store.
 2. Sign in with your Apple Account.
-3. Open the Terminal app. The Terminal is an app where you type commands.
+3. Open the Terminal app. The Terminal is an app where you type commands. Do not use iTerm for this.
 4. Paste this command and press Return:
 
    ```zsh
