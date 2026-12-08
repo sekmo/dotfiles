@@ -17,6 +17,8 @@ These files set up a new Mac with an Apple chip.
 
 The same files set up a desktop Mac and a server Mac. A server Mac runs with nobody in front of it. Comments in the files show the lines for only one kind.
 
+For the reasons behind the server settings, read [docs/server.md](docs/server.md).
+
 ## Before you start
 
 - You need an administrator password for the Mac.

@@ -16,6 +16,9 @@ grep -qs 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew she
 # --- mise, Ruby, Node ---
 brew install mise libyaml  # Ruby needs libyaml
 grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+# Programs started without anyone typing (the server's bot) do not read .zshrc. Shims in .zprofile
+# let them find Node and Ruby in a login shell.
+grep -qs 'mise activate zsh --shims' ~/.zprofile || echo 'eval "$(mise activate zsh --shims)"' >> ~/.zprofile
 # Exact versions, so that every Mac gets the same. Change them here to upgrade.
 mise use --global ruby@4.0.10 node@26.14.0
 
