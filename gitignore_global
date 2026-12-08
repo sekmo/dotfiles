@@ -1,0 +1,14 @@
+.cursorrules
+*.DS_Store
+.env
+.env.*
+.env.staging
+.env.production
+.claude
+CLAUDE_TODO.md
+CLAUDE_TODO*
+CLAUDE_*
+PERFORMANCE_INVESTIGATION.md
+QUERY_TRACE.md
+docker-compose.override.yml
+**/.claude/settings.local.json

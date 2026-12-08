@@ -29,7 +29,7 @@ brew 'gh' # GitHub CLI
 brew 'jq'
 brew 'bat'
 # brew 'diffr'
-# brew 'diff-so-fancy'
+brew 'diff-so-fancy' # used by git diff
 brew 'htop'
 brew 'tlrc' # the tldr command
 # brew 'z' # Like `cd`, but way better. Teleport between disparate directories.

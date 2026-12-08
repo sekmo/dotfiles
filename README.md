@@ -18,6 +18,7 @@ These files set up a new Mac with an Apple chip.
 7. It stops the Mac from sleeping while the charger is connected.
 8. It loads the settings for iTerm from `iterm2.plist`. iTerm is a terminal app. This step replaces your current iTerm settings.
 9. It loads the settings for Magnet from `magnet.plist`. Magnet is an app that arranges windows. This step replaces your current Magnet settings.
+10. It sets up git. Git is a tool that keeps the history of your files. The name, email and shortcuts come from `gitconfig`. The list of files that git ignores comes from `gitignore_global`.
 
 The same files set up a desktop Mac and a server Mac. A server Mac runs with nobody in front of it. Comments in the files show the lines for only one kind.
 

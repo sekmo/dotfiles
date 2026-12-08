@@ -203,6 +203,22 @@ if [[ -d /Applications/Magnet.app ]]; then
   open -a Magnet
 fi
 
+# --- Git ---
+# A Mac that already has these git aliases is left alone.
+if ! git config --global --includes alias.s >/dev/null; then
+  for file in gitconfig gitignore_global; do
+    target=~/.gitconfig.shared
+    [[ $file == gitignore_global ]] && target=~/.gitignore
+    [[ $file == gitignore_global && -f $target ]] && continue
+    if [[ ${0:t} == macos.sh && -f ${0:A:h}/$file ]]; then
+      cp ${0:A:h}/$file $target
+    else
+      curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/$file -o $target
+    fi
+  done
+  git config --global --add include.path '~/.gitconfig.shared'
+fi
+
 # --- Claude Code ---
 if [[ ! -x ~/.local/bin/claude ]]; then
   curl -fsSL https://claude.ai/install.sh | bash
