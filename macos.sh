@@ -19,6 +19,10 @@ grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zs
 # Exact versions, so that every Mac gets the same. Change them here to upgrade.
 mise use --global ruby@4.0.10 node@26.14.0
 
+# --- Language ---
+# CocoaPods fails with an encoding error without a UTF-8 locale.
+grep -qs '^export LANG=' ~/.zprofile || echo 'export LANG=en_US.UTF-8' >> ~/.zprofile
+
 # --- Backup ---
 backup=~/macos-defaults-backup/$(date +%Y%m%d-%H%M%S)
 mkdir -p $backup
