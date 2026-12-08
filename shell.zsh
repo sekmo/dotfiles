@@ -20,6 +20,8 @@ alias claa='claude --model opus'
 
 # --- Navigation and files ---
 alias o="open ."
+alias wo="cd ~/workspace-online"
+alias ws="cd ~/workspace"
 alias ls='ls -h'
 alias ll='ls -lh'
 alias lll='ls -alh'
