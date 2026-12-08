@@ -1,6 +1,9 @@
 #!/bin/zsh
 set -e
 
+# Comments mark sections that are only for one kind of Mac:
+# "Desktop" = a Mac you sit at. "Server" = a Mac that runs unattended. No mark = both.
+
 sudo -v
 
 # --- Homebrew ---
@@ -26,11 +29,11 @@ done
 defaults -currentHost export NSGlobalDomain $backup/currentHost-NSGlobalDomain.plist
 sudo systemsetup -gettimezone > $backup/timezone.txt
 
-# --- Menu bar ---
+# --- Menu bar (Desktop) ---
 # Hide the input menu icon
 defaults write com.apple.TextInputMenu visible -bool false
 
-# --- Trackpad ---
+# --- Trackpad (Desktop) ---
 # Tap to click on the built-in trackpad
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 # Tap to click on a Bluetooth Magic Trackpad
@@ -52,13 +55,13 @@ for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothM
   defaults write $domain TrackpadFourFingerVertSwipeGesture -int 2
 done
 
-# --- Keyboard ---
+# --- Keyboard (Desktop) ---
 defaults write NSGlobalDomain InitialKeyRepeat -int 14
 defaults write NSGlobalDomain KeyRepeat -int 1
 # Tab moves focus between all controls
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 
-# --- Finder and appearance ---
+# --- Finder and appearance (Desktop) ---
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write NSGlobalDomain AppleShowScrollBars -string "WhenScrolling"
 # Hide desktop icons
@@ -69,11 +72,11 @@ defaults write com.apple.finder ShowStatusBar -bool true
 # Hide tags in the Finder sidebar
 defaults write com.apple.finder ShowRecentTags -bool false
 
-# --- Screenshots ---
+# --- Screenshots (Desktop) ---
 defaults write com.apple.screencapture type jpg
 defaults write com.apple.screencapture disable-shadow -bool true
 
-# --- Dock ---
+# --- Dock (Desktop) ---
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock autohide-delay -float 0
 defaults write com.apple.dock autohide-time-modifier -float 0
@@ -85,6 +88,10 @@ defaults write com.apple.dock wvous-br-modifier -int 0
 
 # --- Time zone ---
 sudo systemsetup -settimezone Europe/Rome
+
+# --- Power (Server) ---
+# Never sleep while on the charger, with the lid open. Battery settings stay as they are.
+sudo pmset -c sleep 0
 
 # --- Apply ---
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
@@ -103,8 +110,16 @@ brew bundle --file $brewfile
 sudo xcode-select -s /Applications/Xcode.app
 sudo xcodebuild -license accept
 sudo xcodebuild -runFirstLaunch
+xcodebuild -downloadPlatform iOS  # the simulator
+
+# --- Claude Code ---
+if [[ ! -x ~/.local/bin/claude ]]; then
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
+grep -qs '.local/bin' ~/.zprofile || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile
 
 echo "Done. Backup in $backup"
+echo "Some steps need you: see 'After the script' in README.md"
 if read -q "?Log out now to apply everything? (y/n) "; then
   osascript -e 'tell application "System Events" to log out'
 fi
