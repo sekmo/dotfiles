@@ -41,7 +41,7 @@ For the reasons behind the server settings, read [docs/server.md](docs/server.md
 
 5. Type your password when the script asks for it.
 6. Wait for the script to finish. This can take a long time.
-7. Press `y` to log out. Some settings start to work only after you log in again.
+7. If the script asks you to log out, press `y`. Some settings start to work only after you log in again.
 
 ## After the script
 

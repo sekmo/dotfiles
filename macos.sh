@@ -26,6 +26,25 @@ mise use --global ruby@4.0.10 node@26.14.0
 # CocoaPods fails with an encoding error without a UTF-8 locale.
 grep -qs '^export LANG=' ~/.zprofile || echo 'export LANG=en_US.UTF-8' >> ~/.zprofile
 
+# --- Logout check ---
+# Settings that macOS reads only at login
+login_settings() {
+  local domain key
+  for key in com.apple.trackpad.forceClick InitialKeyRepeat KeyRepeat AppleKeyboardUIMode \
+    AppleShowAllExtensions AppleShowScrollBars; do
+    echo "$key $(defaults read NSGlobalDomain $key 2>/dev/null)"
+  done
+  for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+    for key in Clicking TrackpadThreeFingerTapGesture TrackpadThreeFingerDrag \
+      TrackpadThreeFingerHorizSwipeGesture TrackpadThreeFingerVertSwipeGesture \
+      TrackpadFourFingerHorizSwipeGesture TrackpadFourFingerVertSwipeGesture; do
+      echo "$domain $key $(defaults read $domain $key 2>/dev/null)"
+    done
+  done
+  echo "tapBehavior $(defaults -currentHost read NSGlobalDomain com.apple.mouse.tapBehavior 2>/dev/null)"
+}
+settings_before=$(login_settings)
+
 # --- Backup ---
 backup=~/macos-defaults-backup/$(date +%Y%m%d-%H%M%S)
 mkdir -p $backup
@@ -101,6 +120,14 @@ sudo systemsetup -settimezone Europe/Rome
 # Never sleep while on the charger, with the lid open. Battery settings stay as they are.
 sudo pmset -c sleep 0
 
+# Remember the login session in which the settings changed, so later runs
+# keep asking until you have logged in again.
+session=$(ps -o pid=,lstart= -p $(pgrep -x -u $UID loginwindow))
+logout_marker=~/.macos-setup-needs-logout
+if [[ $(login_settings) != $settings_before ]]; then
+  echo $session > $logout_marker
+fi
+
 # --- Apply ---
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 killall Finder Dock SystemUIServer TextInputMenuAgent 2>/dev/null || true
@@ -161,6 +188,10 @@ if $iterm_skipped; then
   echo "iTerm is open, so its settings were not imported. Quit it and run the script again from Terminal."
 fi
 echo "Some steps need you: see 'After the script' in README.md"
-if read -q "?Log out now to apply everything? (y/n) "; then
-  osascript -e 'tell application "System Events" to log out'
+if [[ -f $logout_marker && $(<$logout_marker) == $session ]]; then
+  if read -q "?Log out now to apply everything? (y/n) "; then
+    osascript -e 'tell application "System Events" to log out'
+  fi
+else
+  rm -f $logout_marker
 fi
