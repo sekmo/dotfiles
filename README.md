@@ -60,7 +60,7 @@ Server Mac only:
 
 ## If something fails
 
-The script stops at the first serious error.
+The script stops at the first serious error. An app that cannot be installed does not stop it. The script tells you at the end.
 
 1. Read the error message.
 2. Fix the problem.

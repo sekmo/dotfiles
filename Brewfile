@@ -88,7 +88,7 @@ cask 'whatsapp' # Desktop
 # Mac App Store apps
 mas 'Magnet', id: 441258766 # Desktop
 mas 'Quiver', id: 866773894 # Desktop
-mas 'Tadam', id: 531349534 # Desktop
+# mas 'Tadam', id: 531349534 # Desktop - the App Store no longer finds it
 mas 'Xcode', id: 497799835
 # mas 'Sequel Ace', id: 1518036000
 

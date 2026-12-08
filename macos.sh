@@ -106,7 +106,9 @@ else
   brewfile=$(mktemp)
   curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/Brewfile -o $brewfile
 fi
-brew bundle --file $brewfile
+# One app that cannot be installed must not stop the rest of the setup.
+failed_apps=false
+brew bundle --file $brewfile || failed_apps=true
 
 # --- Xcode ---
 sudo xcode-select -s /Applications/Xcode.app
@@ -121,6 +123,9 @@ fi
 grep -qs '.local/bin' ~/.zprofile || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile
 
 echo "Done. Backup in $backup"
+if $failed_apps; then
+  echo "Some apps were not installed: look for 'has failed' above."
+fi
 echo "Some steps need you: see 'After the script' in README.md"
 if read -q "?Log out now to apply everything? (y/n) "; then
   osascript -e 'tell application "System Events" to log out'
