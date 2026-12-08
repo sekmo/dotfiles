@@ -16,7 +16,8 @@ grep -qs 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew she
 # --- mise, Ruby, Node ---
 brew install mise libyaml  # Ruby needs libyaml
 grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
-mise use --global ruby@latest node@latest
+# Exact versions, so that every Mac gets the same. Change them here to upgrade.
+mise use --global ruby@4.0.10 node@26.14.0
 
 # --- Backup ---
 backup=~/macos-defaults-backup/$(date +%Y%m%d-%H%M%S)

@@ -8,7 +8,7 @@ These files set up a new Mac with an Apple chip.
 ## What the script does
 
 1. It installs Homebrew.
-2. It installs mise, Ruby and Node. mise is a tool that manages versions of programming languages.
+2. It installs mise, Ruby and Node. mise is a tool that manages versions of programming languages. The script names the exact versions. To upgrade, change them in `macos.sh`.
 3. It saves a copy of your current settings in `~/macos-defaults-backup`. The `~` sign means your home folder.
 4. It changes macOS settings, for example the trackpad, keyboard, Finder and Dock.
 5. It installs the apps in the `Brewfile`, including Xcode. Xcode is Apple's app for building software.
