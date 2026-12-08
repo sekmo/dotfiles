@@ -68,7 +68,8 @@ backup=~/macos-defaults-backup/$(date +%Y%m%d-%H%M%S)
 mkdir -p $backup
 for domain in NSGlobalDomain com.apple.AppleMultitouchTrackpad \
   com.apple.driver.AppleBluetoothMultitouch.trackpad com.apple.TextInputMenu \
-  com.apple.finder com.apple.dock com.apple.screencapture com.googlecode.iterm2; do
+  com.apple.finder com.apple.dock com.apple.screencapture com.googlecode.iterm2 \
+  com.crowdcafe.windowmagnet; do
   defaults export $domain $backup/$domain.plist
 done
 defaults -currentHost export NSGlobalDomain $backup/currentHost-NSGlobalDomain.plist
@@ -187,6 +188,19 @@ else
     curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/iterm2.plist -o $iterm_settings
   fi
   defaults import com.googlecode.iterm2 $iterm_settings
+fi
+
+# --- Magnet (Desktop) ---
+if [[ -d /Applications/Magnet.app ]]; then
+  if [[ ${0:t} == macos.sh && -f ${0:A:h}/magnet.plist ]]; then
+    magnet_settings=${0:A:h}/magnet.plist
+  else
+    magnet_settings=$(mktemp)
+    curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/magnet.plist -o $magnet_settings
+  fi
+  killall Magnet 2>/dev/null || true  # a running Magnet would overwrite the import
+  defaults import com.crowdcafe.windowmagnet $magnet_settings
+  open -a Magnet
 fi
 
 # --- Claude Code ---

@@ -17,6 +17,7 @@ These files set up a new Mac with an Apple chip.
 6. It installs the iOS simulator and Claude Code.
 7. It stops the Mac from sleeping while the charger is connected.
 8. It loads the settings for iTerm from `iterm2.plist`. iTerm is a terminal app. This step replaces your current iTerm settings.
+9. It loads the settings for Magnet from `magnet.plist`. Magnet is an app that arranges windows. This step replaces your current Magnet settings.
 
 The same files set up a desktop Mac and a server Mac. A server Mac runs with nobody in front of it. Comments in the files show the lines for only one kind.
 
@@ -55,6 +56,7 @@ All Macs:
 2. Run `claude` and sign in.
 3. Open Xcode, then **Settings > Accounts**. Add your Apple Account for app signing.
 4. Open Tailscale and sign in.
+5. Open **System Settings > Privacy & Security > Accessibility**. Turn on **Magnet**.
 
 Server Mac only:
 
