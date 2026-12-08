@@ -99,10 +99,12 @@ killall Finder Dock SystemUIServer TextInputMenuAgent 2>/dev/null || true
 
 # --- Brewfile ---
 # Needs an App Store sign-in
-brewfile=${0:A:h}/Brewfile  # same folder as this script
-if [[ ! -f $brewfile ]]; then
-  echo "Missing $brewfile: copy it next to this script, then re-run."
-  exit 1
+# Use the copy next to this script. When the script is run straight from GitHub, download it.
+if [[ ${0:t} == macos.sh && -f ${0:A:h}/Brewfile ]]; then
+  brewfile=${0:A:h}/Brewfile
+else
+  brewfile=$(mktemp)
+  curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/Brewfile -o $brewfile
 fi
 brew bundle --file $brewfile
 

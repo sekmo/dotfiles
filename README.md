@@ -31,10 +31,10 @@ The same files set up a desktop Mac and a server Mac. A server Mac runs with nob
 4. Paste this command and press Return:
 
    ```zsh
-   mkdir -p ~/dotfiles && curl -fsSL https://github.com/sekmo/dotfiles/archive/refs/heads/main.tar.gz | tar -xz --strip-components 1 -C ~/dotfiles && zsh ~/dotfiles/macos.sh
+   zsh -c "$(curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/macos.sh)"
    ```
 
-   The command downloads the newest files into the `dotfiles` folder in your home folder. Then it runs the script.
+   The command gets the newest script from GitHub and runs it. The script also gets the `Brewfile`.
 
 5. Type your password when the script asks for it.
 6. Wait for the script to finish. This can take a long time.
