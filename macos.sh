@@ -117,6 +117,14 @@ sudo xcodebuild -license accept
 sudo xcodebuild -runFirstLaunch
 xcodebuild -downloadPlatform iOS  # the simulator
 
+# --- Apple signing ---
+# The certificate that vouches for your development certificate. Without it, macOS reports
+# "0 valid identities". Adding it again does no harm.
+wwdr=$(mktemp).cer
+curl -fsSL https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer -o $wwdr
+security import $wwdr -k ~/Library/Keychains/login.keychain-db 2>/dev/null || true
+rm $wwdr
+
 # --- Claude Code ---
 if [[ ! -x ~/.local/bin/claude ]]; then
   curl -fsSL https://claude.ai/install.sh | bash
