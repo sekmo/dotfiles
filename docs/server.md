@@ -66,7 +66,7 @@ When macOS asks if a tool can use your signing key, choose **Always Allow**. Nob
 
 | | Postgres | Redis | MySQL |
 | --- | --- | --- | --- |
-| Data | `~/.local/share/postgres/15` | `~/.local/share/redis` | `~/.local/share/mysql/8.4` |
+| Data | `~/.local/share/postgres/18` | `~/.local/share/redis` | `~/.local/share/mysql/8.4` |
 | Log | `~/Library/Logs/local.services.postgres.log` | `~/Library/Logs/local.services.redis.log` | `~/Library/Logs/local.services.mysql.log` |
 | User | yours, no password | none | `root`, no password |
 

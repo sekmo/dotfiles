@@ -71,7 +71,7 @@ mise use --global ruby@4.0.10 node@26.14.0
 # `services-stop` and `services-start` (shell.zsh) free their ports, for example for a Docker setup.
 # On a server, every dev-bot slot uses its own databases.
 # BEGIN services
-mise use --global postgres@15.20 redis@7.4.7 mysql@8.4.13.1
+mise use --global postgres@18.7 redis@7.4.7 mysql@8.4.13.1
 # Replaced by the mise versions; their data is kept. Homebrew keeps libpq while pgcli needs it.
 for formula in redis mysql libpq; do brew uninstall $formula 2>/dev/null || true; done
 for old in local.postgres local.redis; do  # labels used before 2026-12-10
@@ -79,7 +79,7 @@ for old in local.postgres local.redis; do  # labels used before 2026-12-10
   rm -f ~/Library/LaunchAgents/$old.plist
 done
 
-pgdata=~/.local/share/postgres/15
+pgdata=~/.local/share/postgres/18
 # A file that only a finished setup writes: an empty folder from a failed run is set up again.
 if [[ ! -f $pgdata/PG_VERSION ]]; then
   rm -rf $pgdata && mkdir -p $pgdata
