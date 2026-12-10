@@ -6,15 +6,8 @@ set -e
 
 sudo -v
 
-# A server is marked once, with SERVER=1 on the first run. Most server lines are harmless on a
-# desktop; the ones that are not run only when this mark exists.
-if [[ -n $SERVER ]]; then
-  mkdir -p ~/.config/dotfiles && touch ~/.config/dotfiles/server
-fi
-is_server() { [[ -f ~/.config/dotfiles/server ]] }
-
-# Starts a command at login and again whenever it stops. Through a login shell, so that it
-# finds the mise shims (docs/server.md).
+# Starts a command at login and again whenever it stops. The PATH starts with the mise shims, which
+# work however mise was installed; a login shell would depend on each Mac's ~/.zprofile.
 launch_agent() {
   local label=$1 command=$2 plist=~/Library/LaunchAgents/$1.plist
   mkdir -p ~/Library/LaunchAgents ~/Library/Logs
@@ -24,7 +17,7 @@ launch_agent() {
 <plist version="1.0">
 <dict>
   <key>Label</key><string>$label</string>
-  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>-lc</string><string>$command</string></array>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>-fc</string><string>PATH=$HOME/.local/share/mise/shims:/usr/bin:/bin:/usr/sbin:/sbin; $command</string></array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>StandardOutPath</key><string>$HOME/Library/Logs/$label.log</string>
@@ -32,7 +25,9 @@ launch_agent() {
 </dict>
 </plist>
 PLIST
+  # bootout returns before the old process has stopped; starting again too early fails.
   launchctl bootout gui/$UID/$label 2>/dev/null || true
+  while launchctl print gui/$UID/$label >/dev/null 2>&1; do sleep 0.5; done
   launchctl bootstrap gui/$UID $plist
 }
 
@@ -70,23 +65,41 @@ grep -qs 'mise activate zsh --shims' ~/.zprofile || echo 'eval "$(mise activate 
 # Exact versions, so that every Mac gets the same. Change them here to upgrade.
 mise use --global ruby@4.0.10 node@26.14.0
 
-# --- Postgres and Redis (Server) ---
-# For the Rails apps that dev-bot works on. One of each for the whole Mac; every dev-bot slot uses
-# its own databases. Server only: on a desktop they would take the ports of Docker databases.
+# --- Databases: Postgres, Redis, MySQL ---
+# For Rails apps, on every Mac, from mise rather than Homebrew so that versions are pinned here.
+# launchd starts them at login and again if they stop; each listens on this Mac only.
+# `services-stop` and `services-start` (shell.zsh) free their ports, for example for a Docker setup.
+# On a server, every dev-bot slot uses its own databases.
 # BEGIN services
-if is_server; then
-  mise use --global postgres@15.20 redis@7.4.7
-  pgdata=~/.local/share/postgres/15
-  if [[ ! -d $pgdata ]]; then
-    mkdir -p $pgdata
-    # "trust": no password for users of this Mac. Postgres listens on this Mac only.
-    $(mise where postgres)/bin/initdb -D $pgdata -U $USER --auth=trust -E UTF8 >/dev/null
-  fi
-  mkdir -p ~/.local/share/redis
-  # Many connections: Rails tests in several slots at once, each with several workers.
-  launch_agent local.postgres "exec postgres -D $pgdata -c max_connections=300"
-  launch_agent local.redis "exec redis-server --dir $HOME/.local/share/redis"
+mise use --global postgres@15.20 redis@7.4.7 mysql@8.4.13.1
+# Replaced by the mise versions; their data is kept. Homebrew keeps libpq while pgcli needs it.
+for formula in redis mysql libpq; do brew uninstall $formula 2>/dev/null || true; done
+for old in local.postgres local.redis; do  # labels used before 2026-12-10
+  launchctl bootout gui/$UID/$old 2>/dev/null || true
+  rm -f ~/Library/LaunchAgents/$old.plist
+done
+
+pgdata=~/.local/share/postgres/15
+# A file that only a finished setup writes: an empty folder from a failed run is set up again.
+if [[ ! -f $pgdata/PG_VERSION ]]; then
+  rm -rf $pgdata && mkdir -p $pgdata
+  # "trust": no password for users of this Mac, which is the only place Postgres listens.
+  $(mise where postgres)/bin/initdb -D $pgdata -U $USER --auth=trust -E UTF8 >/dev/null
 fi
+# Many connections: Rails tests in several slots at once, each with several workers.
+launch_agent local.services.postgres "exec postgres -D $pgdata -c listen_addresses=localhost -c max_connections=300"
+
+mkdir -p ~/.local/share/redis
+launch_agent local.services.redis "exec redis-server --bind 127.0.0.1 -::1 --dir $HOME/.local/share/redis"
+
+mysqldata=~/.local/share/mysql/8.4
+if [[ ! -f $mysqldata/mysql.ibd ]]; then
+  rm -rf $mysqldata && mkdir -p ${mysqldata:h}
+  # "insecure": a root user without a password, as on a fresh Homebrew install. Only this Mac can connect.
+  $(mise where mysql)/bin/mysqld --initialize-insecure --datadir=$mysqldata 2>/dev/null
+fi
+# /tmp/mysql.sock is where Rails' MySQL drivers look by default on macOS.
+launch_agent local.services.mysql "exec mysqld --datadir=$mysqldata --bind-address=127.0.0.1 --mysqlx=OFF --socket=/tmp/mysql.sock"
 # END services
 
 # --- Language ---

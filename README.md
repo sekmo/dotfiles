@@ -11,7 +11,7 @@ These files set up a new Mac with an Apple chip.
    - It also installs Oh My Zsh and two plugins. Oh My Zsh adds features to the Terminal.
    - It loads shortcuts from `shell.zsh`. Put passwords and private settings in `~/.zshrc.local`. Never put them in this repository.
 2. It installs mise, Ruby and Node. mise is a tool that manages versions of programming languages. The script names the exact versions. To upgrade, change them in `macos.sh`.
-   - On a server Mac it also installs Postgres and Redis, two databases, and starts them at every login.
+   - It also installs Postgres, Redis and MySQL, three databases, and starts them at every login. `services-stop` stops them, for example to free their ports for Docker. `services-start` starts them again.
 3. It saves a copy of your current settings in `~/macos-defaults-backup`. The `~` sign means your home folder.
 4. It changes macOS settings, for example the trackpad, keyboard, Finder and Dock.
 5. It installs the apps in the `Brewfile`, including Xcode. Xcode is Apple's app for building software.
@@ -43,8 +43,6 @@ For the reasons behind the server settings, read [docs/server.md](docs/server.md
    ```
 
    The command gets the newest script from GitHub and runs it. The script also gets the `Brewfile`.
-
-   On a server Mac, the first time, put `SERVER=1` in front: `SERVER=1 zsh -c "$(curl ...)"`. The script remembers it in `~/.config/dotfiles/server`, so later runs do not need it.
 
 5. Type your password when the script asks for it.
 6. Wait for the script to finish. This can take a long time.

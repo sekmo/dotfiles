@@ -60,18 +60,18 @@ When macOS asks if a tool can use your signing key, choose **Always Allow**. Nob
 
 `macos.sh` stops sleep while the charger is connected. Keep the lid open. A closed MacBook sleeps, unless it has a display or you turn sleep off completely.
 
-## Postgres and Redis
+## Databases
 
-They are for Rails apps that dev-bot works on. `macos.sh` installs them with mise and starts them through `launchd`, only on a Mac marked as a server.
+`macos.sh` installs Postgres, Redis and MySQL with mise on every Mac, and starts them through `launchd`. Each listens on this Mac only. Their launch agents do not use a login shell: they put the mise shims folder, `~/.local/share/mise/shims`, first in the search path. That works on any Mac, whatever its shell files contain.
 
-| | Postgres | Redis |
-| --- | --- | --- |
-| Data | `~/.local/share/postgres/15` | `~/.local/share/redis` |
-| Log | `~/Library/Logs/local.postgres.log` | `~/Library/Logs/local.redis.log` |
-| Restart | `launchctl kickstart -k gui/$UID/local.postgres` | `launchctl kickstart -k gui/$UID/local.redis` |
+| | Postgres | Redis | MySQL |
+| --- | --- | --- | --- |
+| Data | `~/.local/share/postgres/15` | `~/.local/share/redis` | `~/.local/share/mysql/8.4` |
+| Log | `~/Library/Logs/local.services.postgres.log` | `~/Library/Logs/local.services.redis.log` | `~/Library/Logs/local.services.mysql.log` |
+| User | yours, no password | none | `root`, no password |
 
-Postgres accepts users of this Mac without a password, and only from this Mac. Tailscale Funnel does not expose it.
+To restart one: `launchctl kickstart -k gui/$UID/local.services.postgres`. To stop all of them, for example to free their ports for a Docker setup: `services-stop`. `services-start` starts them again, and so does the next login.
 
-Apps share these two servers, so each dev-bot slot must use its own databases. For example, a slot uses `myapp_test_slot2`, and Redis database number 2. Without that, tests in two slots would delete each other's data.
+Apps share these servers, so on a server each dev-bot slot must use its own databases. For example, a slot uses `myapp_test_slot2`, and Redis database number 2. Without that, tests in two slots would delete each other's data.
 
 To upgrade, change the versions in `macos.sh`. A new major Postgres version needs a new data folder and a copy of the data (`pg_upgrade`).

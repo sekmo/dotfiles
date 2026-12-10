@@ -155,3 +155,17 @@ nt() {
   ' "$1")
   git checkout -b "$branch_name"
 }
+
+# Background databases started by macos.sh (Postgres, Redis, MySQL). Stop them to free their ports,
+# for example for a Docker setup that publishes the same ones. They start again at the next login.
+services-stop() {
+  for plist in ~/Library/LaunchAgents/local.services.*.plist(N); do
+    launchctl bootout gui/$UID $plist 2>/dev/null && echo "stopped ${${plist:t:r}#local.services.}"
+  done
+}
+
+services-start() {
+  for plist in ~/Library/LaunchAgents/local.services.*.plist(N); do
+    launchctl bootstrap gui/$UID $plist 2>/dev/null && echo "started ${${plist:t:r}#local.services.}"
+  done
+}

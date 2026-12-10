@@ -5,13 +5,10 @@
 # Comments mark lines that are only for one kind of Mac:
 # "Desktop" = a Mac you sit at. "Server" = a Mac that runs unattended. No mark = both.
 
-# databases
-# brew 'redis'
+# databases: Postgres, Redis and MySQL come from mise (macos.sh)
 # brew 'imagemagick'
 # brew 'yarn'
-# brew 'postgresql@14'
 # brew 'pgcli'
-# brew 'mysql'
 brew 'awscli'
 # brew 'sops' # tool for managing secrets
 
