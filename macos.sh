@@ -6,6 +6,36 @@ set -e
 
 sudo -v
 
+# A server is marked once, with SERVER=1 on the first run. Most server lines are harmless on a
+# desktop; the ones that are not run only when this mark exists.
+if [[ -n $SERVER ]]; then
+  mkdir -p ~/.config/dotfiles && touch ~/.config/dotfiles/server
+fi
+is_server() { [[ -f ~/.config/dotfiles/server ]] }
+
+# Starts a command at login and again whenever it stops. Through a login shell, so that it
+# finds the mise shims (docs/server.md).
+launch_agent() {
+  local label=$1 command=$2 plist=~/Library/LaunchAgents/$1.plist
+  mkdir -p ~/Library/LaunchAgents ~/Library/Logs
+  cat > $plist <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$label</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>-lc</string><string>$command</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>$HOME/Library/Logs/$label.log</string>
+  <key>StandardErrorPath</key><string>$HOME/Library/Logs/$label.log</string>
+</dict>
+</plist>
+PLIST
+  launchctl bootout gui/$UID/$label 2>/dev/null || true
+  launchctl bootstrap gui/$UID $plist
+}
+
 # --- Homebrew ---
 if [[ ! -x /opt/homebrew/bin/brew ]]; then
   NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -39,6 +69,25 @@ grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zs
 grep -qs 'mise activate zsh --shims' ~/.zprofile || echo 'eval "$(mise activate zsh --shims)"' >> ~/.zprofile
 # Exact versions, so that every Mac gets the same. Change them here to upgrade.
 mise use --global ruby@4.0.10 node@26.14.0
+
+# --- Postgres and Redis (Server) ---
+# For the Rails apps that dev-bot works on. One of each for the whole Mac; every dev-bot slot uses
+# its own databases. Server only: on a desktop they would take the ports of Docker databases.
+# BEGIN services
+if is_server; then
+  mise use --global postgres@15.20 redis@7.4.7
+  pgdata=~/.local/share/postgres/15
+  if [[ ! -d $pgdata ]]; then
+    mkdir -p $pgdata
+    # "trust": no password for users of this Mac. Postgres listens on this Mac only.
+    $(mise where postgres)/bin/initdb -D $pgdata -U $USER --auth=trust -E UTF8 >/dev/null
+  fi
+  mkdir -p ~/.local/share/redis
+  # Many connections: Rails tests in several slots at once, each with several workers.
+  launch_agent local.postgres "exec postgres -D $pgdata -c max_connections=300"
+  launch_agent local.redis "exec redis-server --dir $HOME/.local/share/redis"
+fi
+# END services
 
 # --- Language ---
 # CocoaPods fails with an encoding error without a UTF-8 locale.
