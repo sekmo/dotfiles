@@ -102,7 +102,7 @@ login_settings() {
     echo "$key $(defaults read NSGlobalDomain $key 2>/dev/null)"
   done
   for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
-    for key in Clicking TrackpadThreeFingerTapGesture TrackpadThreeFingerDrag \
+    for key in ForceSuppressed ActuateDetents Clicking TrackpadThreeFingerTapGesture TrackpadThreeFingerDrag \
       TrackpadThreeFingerHorizSwipeGesture TrackpadThreeFingerVertSwipeGesture \
       TrackpadFourFingerHorizSwipeGesture TrackpadFourFingerVertSwipeGesture; do
       echo "$domain $key $(defaults read $domain $key 2>/dev/null)"
@@ -135,8 +135,12 @@ defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 # Tap to click as the system-wide behavior for this Mac
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
-# Turn off "Look up & data detectors" on one-finger force click
+# Turn off "Force Click and haptic feedback", including look up on force click
 defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
+for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+  defaults write $domain ForceSuppressed -bool true
+  defaults write $domain ActuateDetents -int 0
+done
 # Turn off three-finger tap look up on the built-in trackpad
 defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerTapGesture -int 0
 # Turn off three-finger tap look up on a Bluetooth Magic Trackpad
