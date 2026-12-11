@@ -228,7 +228,13 @@ else
 fi
 # One app that cannot be installed must not stop the rest of the setup.
 failed_apps=false
-brew bundle --file $brewfile || failed_apps=true
+if ! brew bundle --file $brewfile; then
+  # Some download servers break HTTP/2 transfers, so try once more with HTTP/1.1.
+  echo "Retrying the apps that failed..."
+  curlrc=$(mktemp)
+  echo '--http1.1' > $curlrc
+  HOMEBREW_CURLRC=$curlrc brew bundle --file $brewfile || failed_apps=true
+fi
 
 # --- Xcode ---
 xcode_missing=false
@@ -293,7 +299,9 @@ grep -qs '.local/bin' ~/.zprofile || echo 'export PATH="$HOME/.local/bin:$PATH"'
 
 echo "Done. Backup in $backup"
 if $failed_apps; then
-  echo "Some apps were not installed: look for 'has failed' above."
+  echo "These apps or tools still need to be installed or upgraded:"
+  brew bundle check --verbose --file $brewfile || true
+  echo "Run the script again later to retry them."
 fi
 if $xcode_missing; then
   echo "Xcode is not installed, so its setup was skipped. Install it and run the script again."
@@ -301,7 +309,25 @@ fi
 if $iterm_skipped; then
   echo "iTerm is open, so its settings were not imported. Quit it and run the script again from Terminal."
 fi
-echo "Some steps need you: see 'After the script' in README.md"
+cat <<'STEPS'
+
+Some steps need you.
+
+All Macs:
+  1. Run 'gh auth login' to connect to GitHub.
+  2. Run 'claude' and sign in.
+  3. Open Xcode, then Settings > Accounts. Add your Apple Account.
+  4. Open Tailscale and sign in.
+  5. Open System Settings > Privacy & Security > Accessibility. Turn on Magnet.
+  6. Put your API keys and private shortcuts in ~/.zshrc.local.
+
+Server Mac only:
+  1. Open System Settings > General > Sharing. Turn on Remote Login and Screen Sharing.
+  2. Open System Settings > Users & Groups. Set "Automatically log in as" to your user.
+  3. Keep the lid open and the charger connected.
+  4. Copy your private keys to the Mac. Never put keys in the repository.
+
+STEPS
 if [[ -f $logout_marker && $(<$logout_marker) == $session ]]; then
   if read -q "?Log out now to apply everything? (y/n) "; then
     osascript -e 'tell application "System Events" to log out'

@@ -50,7 +50,7 @@ For the reasons behind the server settings, read [docs/server.md](docs/server.md
 
 ## After the script
 
-You must do these steps yourself, because they need a password or a sign-in.
+You must do these steps yourself, because they need a password or a sign-in. The script also shows them when it finishes.
 
 All Macs:
 
