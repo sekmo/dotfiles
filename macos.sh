@@ -1,9 +1,6 @@
 #!/bin/zsh
 set -e
 
-# Comments mark sections that are only for one kind of Mac:
-# "Desktop" = a Mac you sit at. "Server" = a Mac that runs unattended. No mark = both.
-
 sudo -v
 
 # Starts a command at login and again whenever it stops. The PATH starts with the mise shims, which
@@ -59,7 +56,7 @@ fi
 # --- mise, Ruby, Node ---
 brew install mise libyaml  # Ruby needs libyaml
 grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
-# Programs started without anyone typing (the server's bot) do not read .zshrc. Shims in .zprofile
+# Programs started without anyone typing (for example a bot) do not read .zshrc. Shims in .zprofile
 # let them find Node and Ruby in a login shell.
 grep -qs 'mise activate zsh --shims' ~/.zprofile || echo 'eval "$(mise activate zsh --shims)"' >> ~/.zprofile
 # Exact versions, so that every Mac gets the same. Change them here to upgrade.
@@ -69,7 +66,7 @@ mise use --global ruby@4.0.10 node@26.14.0
 # For Rails apps, on every Mac, from mise rather than Homebrew so that versions are pinned here.
 # launchd starts them at login and again if they stop; each listens on this Mac only.
 # `services-stop` and `services-start` (shell.zsh) free their ports, for example for a Docker setup.
-# On a server, every dev-bot slot uses its own databases.
+# Apps share these databases, so each dev-bot slot uses its own.
 # BEGIN services
 mise use --global postgres@18.7 redis@7.4.7 mysql@8.4.13.1
 # Replaced by the mise versions; their data is kept. Homebrew keeps libpq while pgcli needs it.
@@ -137,11 +134,11 @@ done
 defaults -currentHost export NSGlobalDomain $backup/currentHost-NSGlobalDomain.plist
 sudo systemsetup -gettimezone > $backup/timezone.txt
 
-# --- Menu bar (Desktop) ---
+# --- Menu bar ---
 # Hide the input menu icon
 defaults write com.apple.TextInputMenu visible -bool false
 
-# --- Trackpad (Desktop) ---
+# --- Trackpad ---
 # Tap to click on the built-in trackpad
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 # Tap to click on a Bluetooth Magic Trackpad
@@ -167,13 +164,13 @@ for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothM
   defaults write $domain TrackpadFourFingerVertSwipeGesture -int 2
 done
 
-# --- Keyboard (Desktop) ---
+# --- Keyboard ---
 defaults write NSGlobalDomain InitialKeyRepeat -int 14
 defaults write NSGlobalDomain KeyRepeat -int 1
 # Tab moves focus between all controls
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 
-# --- Finder and appearance (Desktop) ---
+# --- Finder and appearance ---
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write NSGlobalDomain AppleShowScrollBars -string "WhenScrolling"
 # Hide desktop icons
@@ -184,11 +181,11 @@ defaults write com.apple.finder ShowStatusBar -bool true
 # Hide tags in the Finder sidebar
 defaults write com.apple.finder ShowRecentTags -bool false
 
-# --- Screenshots (Desktop) ---
+# --- Screenshots ---
 defaults write com.apple.screencapture type jpg
 defaults write com.apple.screencapture disable-shadow -bool true
 
-# --- Dock (Desktop) ---
+# --- Dock ---
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock autohide-delay -float 0
 defaults write com.apple.dock autohide-time-modifier -float 0
@@ -201,7 +198,7 @@ defaults write com.apple.dock wvous-br-modifier -int 0
 # --- Time zone ---
 sudo systemsetup -settimezone Europe/Rome
 
-# --- Power (Server) ---
+# --- Power ---
 # Never sleep while on the charger, with the lid open. Battery settings stay as they are.
 sudo pmset -c sleep 0
 
@@ -247,7 +244,7 @@ else
   xcode_missing=true
 fi
 
-# --- iTerm (Desktop) ---
+# --- iTerm ---
 # A running iTerm would overwrite the imported settings when it quits.
 iterm_skipped=false
 if pgrep -xq iTerm2; then
@@ -262,7 +259,7 @@ else
   defaults import com.googlecode.iterm2 $iterm_settings
 fi
 
-# --- Magnet (Desktop) ---
+# --- Magnet ---
 if [[ -d /Applications/Magnet.app ]]; then
   if [[ ${0:t} == macos.sh && -f ${0:A:h}/magnet.plist ]]; then
     magnet_settings=${0:A:h}/magnet.plist
@@ -313,19 +310,15 @@ cat <<'STEPS'
 
 Some steps need you.
 
-All Macs:
   1. Run 'gh auth login' to connect to GitHub.
   2. Run 'claude' and sign in.
   3. Open Xcode, then Settings > Accounts. Add your Apple Account.
   4. Open Tailscale and sign in.
   5. Open System Settings > Privacy & Security > Accessibility. Turn on Magnet.
   6. Put your API keys and private shortcuts in ~/.zshrc.local.
-
-Server Mac only:
-  1. Open System Settings > General > Sharing. Turn on Remote Login and Screen Sharing.
-  2. Open System Settings > Users & Groups. Set "Automatically log in as" to your user.
-  3. Keep the lid open and the charger connected.
-  4. Copy your private keys to the Mac. Never put keys in the repository.
+  7. Open System Settings > General > Sharing. Turn on Remote Login and Screen Sharing.
+  8. Open System Settings > Users & Groups. Set "Automatically log in as" to your user.
+  9. Copy your private keys to the Mac. Never put keys in the repository.
 
 STEPS
 if [[ -f $logout_marker && $(<$logout_marker) == $session ]]; then

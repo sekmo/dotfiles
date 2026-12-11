@@ -21,9 +21,7 @@ These files set up a new Mac with an Apple chip.
 9. It loads the settings for Magnet from `magnet.plist`. Magnet is an app that arranges windows. This step replaces your current Magnet settings.
 10. It sets up git. Git is a tool that keeps the history of your files. The name, email and shortcuts come from `gitconfig`. The list of files that git ignores comes from `gitignore_global`.
 
-The same files set up a desktop Mac and a server Mac. A server Mac runs with nobody in front of it. Comments in the files show the lines for only one kind.
-
-For the reasons behind the server settings, read [docs/server.md](docs/server.md).
+For the reasons behind some settings, read [docs/notes.md](docs/notes.md).
 
 ## Before you start
 
@@ -52,20 +50,15 @@ For the reasons behind the server settings, read [docs/server.md](docs/server.md
 
 You must do these steps yourself, because they need a password or a sign-in. The script also shows them when it finishes.
 
-All Macs:
-
 1. Run `gh auth login` to connect to GitHub.
 2. Run `claude` and sign in.
 3. Open Xcode, then **Settings > Accounts**. Add your Apple Account for app signing.
 4. Open Tailscale and sign in.
 5. Open **System Settings > Privacy & Security > Accessibility**. Turn on **Magnet**.
-
-Server Mac only:
-
-1. Open **System Settings > General > Sharing**. Turn on **Remote Login** and **Screen Sharing**.
-2. Open **System Settings > Users & Groups**. Set **Automatically log in as** to your user.
-3. Keep the lid open and the charger connected.
-4. Copy your private keys to the Mac. Never put keys in this repository.
+6. Put your API keys and private shortcuts in `~/.zshrc.local`.
+7. Open **System Settings > General > Sharing**. Turn on **Remote Login** and **Screen Sharing**.
+8. Open **System Settings > Users & Groups**. Set **Automatically log in as** to your user.
+9. Copy your private keys to the Mac. Never put keys in this repository.
 
 ## If something fails
 

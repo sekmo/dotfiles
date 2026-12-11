@@ -1,13 +1,13 @@
-# Notes for a server Mac
+# Setup notes
 
-A server Mac runs with nobody in front of it. These notes explain choices in `macos.sh`.
+These notes explain choices in `macos.sh`.
 
 ## Which shell files zsh reads
 
 | How the command starts | `.zshenv` | `.zprofile` | `.zshrc` |
 | --- | --- | --- | --- |
 | A Terminal window | yes | yes | yes |
-| `ssh server 'command'` | yes | no | no |
+| `ssh my-mac 'command'` | yes | no | no |
 | A script, for example `zsh macos.sh` | yes | no | no |
 | `zsh -lc 'command'` (login shell) | yes | yes | no |
 | `launchd` runs a program without a shell | no | no | no |
@@ -44,7 +44,7 @@ CocoaPods fails with an encoding error without a UTF-8 locale. `.zprofile` sets 
 
 ## SSH and the keychain
 
-The keychain is Apple's store for passwords and keys. It stays locked in an SSH session. There, GitHub or Claude Code can look signed out, and signing fails. Programs started in the desktop session can use it. Automatic login gives the server a desktop session after a restart.
+The keychain is Apple's store for passwords and keys. It stays locked in an SSH session. There, GitHub or Claude Code can look signed out, and signing fails. Programs started in the desktop session can use it. Automatic login gives the Mac a desktop session after a restart.
 
 ## Signing: "0 valid identities found"
 
@@ -72,6 +72,6 @@ When macOS asks if a tool can use your signing key, choose **Always Allow**. Nob
 
 To restart one: `launchctl kickstart -k gui/$UID/local.services.postgres`. To stop all of them, for example to free their ports for a Docker setup: `services-stop`. `services-start` starts them again, and so does the next login.
 
-Apps share these servers, so on a server each dev-bot slot must use its own databases. For example, a slot uses `myapp_test_slot2`, and Redis database number 2. Without that, tests in two slots would delete each other's data.
+Apps share these servers, so each dev-bot slot must use its own databases. For example, a slot uses `myapp_test_slot2`, and Redis database number 2. Without that, tests in two slots would delete each other's data.
 
 To upgrade, change the versions in `macos.sh`. A new major Postgres version needs a new data folder and a copy of the data (`pg_upgrade`).
