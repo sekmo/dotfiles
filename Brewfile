@@ -39,6 +39,7 @@ brew 'glow' # Beautiful CLI markdown renderer: .md files look good on the comman
 brew 'aichat'
 brew 'pngquant' # used by compressimg
 brew 'zopfli' # used by compressimg
+brew 'ffmpeg' # convert and edit audio and video
 
 
 # iOS development, also used by unattended builds on the server
