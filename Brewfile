@@ -67,7 +67,7 @@ cask 'orbstack'
 # cask 'dash'
 # cask 'dropbox'
 # cask 'iina'
-cask 'figma' # Desktop
+cask 'figma' # the server too: dev-bot runs edit Figma files through it
 cask 'iterm2' # Desktop
 cask 'mos' # smooth scrolling for non-apple mice - Desktop
 cask 'markedit' # Desktop
