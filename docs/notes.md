@@ -44,7 +44,7 @@ CocoaPods fails with an encoding error without a UTF-8 locale. `.zprofile` sets 
 
 ## SSH and the keychain
 
-The keychain is Apple's store for passwords and keys. It stays locked in an SSH session. There, GitHub or Claude Code can look signed out, and signing fails. Programs started in the desktop session can use it. Automatic login gives the Mac a desktop session after a restart.
+The keychain is Apple's store for passwords and keys. It stays locked in an SSH session. There, GitHub or Claude Code can look signed out, and signing fails. Programs started in the desktop session can use it.
 
 ## Signing: "0 valid identities found"
 

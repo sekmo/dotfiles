@@ -56,9 +56,7 @@ You must do these steps yourself, because they need a password or a sign-in. The
 4. Open Tailscale and sign in.
 5. Open **System Settings > Privacy & Security > Accessibility**. Turn on **Magnet**.
 6. Put your API keys and private shortcuts in `~/.zshrc.local`.
-7. Open **System Settings > General > Sharing**. Turn on **Remote Login** and **Screen Sharing**.
-8. Open **System Settings > Users & Groups**. Set **Automatically log in as** to your user.
-9. Copy your private keys to the Mac. Never put keys in this repository.
+7. Copy your private keys to the Mac. Never put keys in this repository.
 
 ## If something fails
 

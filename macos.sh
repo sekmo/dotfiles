@@ -316,9 +316,7 @@ Some steps need you.
   4. Open Tailscale and sign in.
   5. Open System Settings > Privacy & Security > Accessibility. Turn on Magnet.
   6. Put your API keys and private shortcuts in ~/.zshrc.local.
-  7. Open System Settings > General > Sharing. Turn on Remote Login and Screen Sharing.
-  8. Open System Settings > Users & Groups. Set "Automatically log in as" to your user.
-  9. Copy your private keys to the Mac. Never put keys in the repository.
+  7. Copy your private keys to the Mac. Never put keys in the repository.
 
 STEPS
 if [[ -f $logout_marker && $(<$logout_marker) == $session ]]; then
