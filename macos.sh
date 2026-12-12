@@ -61,6 +61,8 @@ grep -qs 'mise activate' ~/.zshrc || echo 'eval "$(mise activate zsh)"' >> ~/.zs
 grep -qs 'mise activate zsh --shims' ~/.zprofile || echo 'eval "$(mise activate zsh --shims)"' >> ~/.zprofile
 # Exact versions, so that every Mac gets the same. Change them here to upgrade.
 mise use --global ruby@4.0.10 node@26.14.0
+# pen.dev's command line tool, `pen`: edits .pen design files without the app, also unattended.
+mise use --global npm:@pen.dev/cli@0.3.23
 
 # --- Databases: Postgres, Redis, MySQL ---
 # For Rails apps, on every Mac, from mise rather than Homebrew so that versions are pinned here.
@@ -312,11 +314,12 @@ Some steps need you.
 
   1. Run 'gh auth login' to connect to GitHub.
   2. Run 'claude' and sign in.
-  3. Open Xcode, then Settings > Accounts. Add your Apple Account.
-  4. Open Tailscale and sign in.
-  5. Open System Settings > Privacy & Security > Accessibility. Turn on Magnet.
-  6. Put your API keys and private shortcuts in ~/.zshrc.local.
-  7. Copy your private keys to the Mac. Never put keys in the repository.
+  3. Run 'pen login' to sign in to pen.dev.
+  4. Open Xcode, then Settings > Accounts. Add your Apple Account.
+  5. Open Tailscale and sign in.
+  6. Open System Settings > Privacy & Security > Accessibility. Turn on Magnet.
+  7. Put your API keys and private shortcuts in ~/.zshrc.local.
+  8. Copy your private keys to the Mac. Never put keys in the repository.
 
 STEPS
 if [[ -f $logout_marker && $(<$logout_marker) == $session ]]; then

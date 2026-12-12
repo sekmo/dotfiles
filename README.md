@@ -10,7 +10,7 @@ These files set up a new Mac with an Apple chip.
 1. It installs Homebrew.
    - It also installs Oh My Zsh and two plugins. Oh My Zsh adds features to the Terminal.
    - It loads shortcuts from `shell.zsh`. Put passwords and private settings in `~/.zshrc.local`. Never put them in this repository.
-2. It installs mise, Ruby and Node. mise is a tool that manages versions of programming languages. The script names the exact versions. To upgrade, change them in `macos.sh`.
+2. It installs mise, Ruby, Node and pen.dev's `pen` command for design files. mise is a tool that manages versions of programming languages. The script names the exact versions. To upgrade, change them in `macos.sh`.
    - It also installs Postgres, Redis and MySQL, three databases, and starts them at every login. `services-stop` stops them, for example to free their ports for Docker. `services-start` starts them again.
 3. It saves a copy of your current settings in `~/macos-defaults-backup`. The `~` sign means your home folder.
 4. It changes macOS settings, for example the trackpad, keyboard, Finder and Dock.
