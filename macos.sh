@@ -130,7 +130,7 @@ mkdir -p $backup
 for domain in NSGlobalDomain com.apple.AppleMultitouchTrackpad \
   com.apple.driver.AppleBluetoothMultitouch.trackpad com.apple.TextInputMenu \
   com.apple.finder com.apple.dock com.apple.screencapture com.googlecode.iterm2 \
-  com.crowdcafe.windowmagnet; do
+  com.crowdcafe.windowmagnet com.caldis.Mos; do
   defaults export $domain $backup/$domain.plist
 done
 defaults -currentHost export NSGlobalDomain $backup/currentHost-NSGlobalDomain.plist
@@ -274,6 +274,19 @@ if [[ -d /Applications/Magnet.app ]]; then
   open -a Magnet
 fi
 
+# --- Mos ---
+if [[ -d /Applications/Mos.app ]]; then
+  if [[ ${0:t} == macos.sh && -f ${0:A:h}/mos.plist ]]; then
+    mos_settings=${0:A:h}/mos.plist
+  else
+    mos_settings=$(mktemp)
+    curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/mos.plist -o $mos_settings
+  fi
+  killall Mos 2>/dev/null || true  # a running Mos would overwrite the import
+  defaults import com.caldis.Mos $mos_settings
+  open -a Mos
+fi
+
 # --- Git ---
 # A Mac that already has these git aliases is left alone.
 if ! git config --global --includes alias.s >/dev/null; then
@@ -317,7 +330,7 @@ Some steps need you.
   3. Run 'pen login' to sign in to pen.dev.
   4. Open Xcode, then Settings > Accounts. Add your Apple Account.
   5. Open Tailscale and sign in.
-  6. Open System Settings > Privacy & Security > Accessibility. Turn on Magnet.
+  6. Open System Settings > Privacy & Security > Accessibility. Turn on Magnet and Mos.
   7. Put your API keys and private shortcuts in ~/.zshrc.local.
   8. Copy your private keys to the Mac. Never put keys in the repository.
 

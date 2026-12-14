@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>allowlist</key>
+	<false/>
+	<key>applications</key>
+	<data>
+	W3sic2Nyb2xsQWR2YW5jZWQiOnsidG9nZ2xlIjowLCJzdGVwIjoxOS4wMjc4NTk2Njk4
+	MTEzMiwiZGFzaCI6MCwiYmxvY2siOjAsImR1cmF0aW9uIjozLjksInByZWNpc2lvbiI6
+	MSwiZHVyYXRpb25UcmFuc2l0aW9uIjowLjEzNCwic3BlZWQiOjEuODM5NDAxNTMzMDE4
+	ODY3OH0sInNjcm9sbEJhc2ljIjp7InJldmVyc2UiOnRydWUsInNtb290aCI6dHJ1ZX0s
+	ImRpc3BsYXlOYW1lIjoiIiwicGF0aCI6Ii9BcHBsaWNhdGlvbnMvU2tldGNoLmFwcC9D
+	b250ZW50cy9NYWNPUy9Ta2V0Y2giLCJpbmhlcml0IjpmYWxzZX0seyJzY3JvbGxBZHZh
+	bmNlZCI6eyJ0b2dnbGUiOjAsInN0ZXAiOjEwLCJkYXNoIjo1OCwiYmxvY2siOjAsImR1
+	cmF0aW9uIjoyLjEyNTA5ODI3MDQ0MDI1MiwicHJlY2lzaW9uIjoxLCJkdXJhdGlvblRy
+	YW5zaXRpb24iOjAuMzYxLCJzcGVlZCI6MX0sInNjcm9sbEJhc2ljIjp7InJldmVyc2Ui
+	OnRydWUsInNtb290aCI6dHJ1ZX0sImRpc3BsYXlOYW1lIjoiIiwicGF0aCI6Ii9BcHBs
+	aWNhdGlvbnMvaVRlcm0uYXBwL0NvbnRlbnRzL01hY09TL2lUZXJtMiIsImluaGVyaXQi
+	OmZhbHNlfV0=
+	</data>
+	<key>block</key>
+	<integer>55</integer>
+	<key>dash</key>
+	<integer>58</integer>
+	<key>duration</key>
+	<real>3.5093356918238996</real>
+	<key>hideStatusItem</key>
+	<true/>
+	<key>optionsExist</key>
+	<string>optionsExist</string>
+	<key>precision</key>
+	<real>1.0</real>
+	<key>reverse</key>
+	<false/>
+	<key>smooth</key>
+	<true/>
+	<key>speed</key>
+	<real>5.055129716981132</real>
+	<key>step</key>
+	<real>37.47051886792455</real>
+	<key>toggle</key>
+	<integer>56</integer>
+</dict>
+</plist>

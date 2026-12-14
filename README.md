@@ -19,6 +19,7 @@ These files set up a new Mac with an Apple chip.
 7. It stops the Mac from sleeping while the charger is connected.
 8. It loads the settings for iTerm from `iterm2.plist`. iTerm is a terminal app. This step replaces your current iTerm settings.
 9. It loads the settings for Magnet from `magnet.plist`. Magnet is an app that arranges windows. This step replaces your current Magnet settings.
+   - It also loads the settings for Mos from `mos.plist`. Mos is an app that makes mouse scrolling smooth. This step replaces your current Mos settings.
 10. It sets up git. Git is a tool that keeps the history of your files. The name, email and shortcuts come from `gitconfig`. The list of files that git ignores comes from `gitignore_global`.
 
 For the reasons behind some settings, read [docs/notes.md](docs/notes.md).
@@ -52,11 +53,12 @@ You must do these steps yourself, because they need a password or a sign-in. The
 
 1. Run `gh auth login` to connect to GitHub.
 2. Run `claude` and sign in.
-3. Open Xcode, then **Settings > Accounts**. Add your Apple Account for app signing.
-4. Open Tailscale and sign in.
-5. Open **System Settings > Privacy & Security > Accessibility**. Turn on **Magnet**.
-6. Put your API keys and private shortcuts in `~/.zshrc.local`.
-7. Copy your private keys to the Mac. Never put keys in this repository.
+3. Run `pen login` to sign in to pen.dev.
+4. Open Xcode, then **Settings > Accounts**. Add your Apple Account for app signing.
+5. Open Tailscale and sign in.
+6. Open **System Settings > Privacy & Security > Accessibility**. Turn on **Magnet** and **Mos**.
+7. Put your API keys and private shortcuts in `~/.zshrc.local`.
+8. Copy your private keys to the Mac. Never put keys in this repository.
 
 ## If something fails
 
