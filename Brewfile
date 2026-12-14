@@ -65,6 +65,7 @@ cask 'orbstack'
 # cask 'dash'
 # cask 'dropbox'
 # cask 'iina'
+cask 'clipy' # clipboard history and snippets
 cask 'figma' # also used by dev-bot runs to edit Figma files
 cask 'iterm2'
 cask 'mos' # smooth scrolling for non-apple mice

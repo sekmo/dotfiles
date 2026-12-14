@@ -20,6 +20,7 @@ These files set up a new Mac with an Apple chip.
 8. It loads the settings for iTerm from `iterm2.plist`. iTerm is a terminal app. This step replaces your current iTerm settings.
 9. It loads the settings for Magnet from `magnet.plist`. Magnet is an app that arranges windows. This step replaces your current Magnet settings.
    - It also loads the settings for Mos from `mos.plist`. Mos is an app that makes mouse scrolling smooth. This step replaces your current Mos settings.
+   - It also loads the settings for Clipy from `clipy.plist`. Clipy keeps a history of what you copy. It does not load your snippets, because they can hold private text. This step replaces your current Clipy settings.
 10. It sets up git. Git is a tool that keeps the history of your files. The name, email and shortcuts come from `gitconfig`. The list of files that git ignores comes from `gitignore_global`.
 
 For the reasons behind some settings, read [docs/notes.md](docs/notes.md).

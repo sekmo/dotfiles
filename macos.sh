@@ -130,7 +130,7 @@ mkdir -p $backup
 for domain in NSGlobalDomain com.apple.AppleMultitouchTrackpad \
   com.apple.driver.AppleBluetoothMultitouch.trackpad com.apple.TextInputMenu \
   com.apple.finder com.apple.dock com.apple.screencapture com.googlecode.iterm2 \
-  com.crowdcafe.windowmagnet com.caldis.Mos; do
+  com.crowdcafe.windowmagnet com.caldis.Mos com.clipy-app.Clipy; do
   defaults export $domain $backup/$domain.plist
 done
 defaults -currentHost export NSGlobalDomain $backup/currentHost-NSGlobalDomain.plist
@@ -285,6 +285,20 @@ if [[ -d /Applications/Mos.app ]]; then
   killall Mos 2>/dev/null || true  # a running Mos would overwrite the import
   defaults import com.caldis.Mos $mos_settings
   open -a Mos
+fi
+
+# --- Clipy ---
+# Settings only. Snippets are not included: import them from the Clipy menu (see README.md).
+if [[ -d /Applications/Clipy.app ]]; then
+  if [[ ${0:t} == macos.sh && -f ${0:A:h}/clipy.plist ]]; then
+    clipy_settings=${0:A:h}/clipy.plist
+  else
+    clipy_settings=$(mktemp)
+    curl -fsSL https://raw.githubusercontent.com/sekmo/dotfiles/main/clipy.plist -o $clipy_settings
+  fi
+  killall Clipy 2>/dev/null || true  # a running Clipy would overwrite the import
+  defaults import com.clipy-app.Clipy $clipy_settings
+  open -a Clipy
 fi
 
 # --- Git ---
