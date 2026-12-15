@@ -63,6 +63,12 @@ grep -qs 'mise activate zsh --shims' ~/.zprofile || echo 'eval "$(mise activate 
 mise use --global ruby@4.0.10 node@26.14.0
 # pen.dev's command line tool, `pen`: edits .pen design files without the app, also unattended.
 mise use --global npm:@pen.dev/cli@0.3.23
+# PHP 8.2 from prebuilt static binaries (seconds, no compiling), with a Composer for each PHP version. The
+# source build failed to link on a Mac with several ICU versions. Pinned to a release tag of the plugin.
+# PHP 8.2 gets security fixes only until the end of 2026.
+mise plugins ls | grep -qx php || mise plugin install php https://github.com/verzly/mise-php#v0.10.4
+mise config set -f ~/.config/mise/config.toml env._.php.prebuilt_static true
+mise use --global php@8.2.36
 
 # --- Databases: Postgres, Redis, MySQL ---
 # For Rails apps, on every Mac, from mise rather than Homebrew so that versions are pinned here.
